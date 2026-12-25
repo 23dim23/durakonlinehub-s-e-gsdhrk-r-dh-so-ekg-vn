@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #0b0e14;
+  color: #f1f5f9;
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-table {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.felt-surface-emerald {
+  background-color: #0d3b2e;
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(22, 101, 76, 0.72) 0%, rgba(13, 59, 46, 0.94) 62%, #07231b 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.felt-surface-graphite {
+  background-color: #141a24;
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(30, 41, 59, 0.78) 0%, rgba(18, 24, 34, 0.96) 64%, #0b0e14 100%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 210, 255, 0.014) 0px,
+      rgba(0, 210, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+.felt-surface-burgundy {
+  background-color: #2c1018;
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 42%, rgba(92, 28, 43, 0.72) 0%, rgba(44, 16, 24, 0.95) 62%, #18080c 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(245, 185, 66, 0.012) 0px,
+      rgba(245, 185, 66, 0.012) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.lobby-backdrop {
+  background-color: #0b0e14;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(0, 210, 255, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 105%, rgba(245, 185, 66, 0.08) 0%, transparent 60%);
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-sheet-up {
+    animation: none;
+  }
+}
+
+/* Custom sleek horizontal hand scroll on very small phones */
+.hand-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hand-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(8px, env(safe-area-inset-top));
+}

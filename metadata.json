@@ -1,0 +1,6 @@
+{
+  "name": "Дурак Онлайн",
+  "description": "Подкидной Дурак на 36 карт для игрового хаба NEXUS PLAY: игра против умного бота, выбор ставок, тем стола и колоды, а также WebSocket-транспорт для PvP-комнат.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
