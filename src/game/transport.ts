@@ -156,9 +156,13 @@ interface ServerWsMessage {
   reason?: string;
 }
 
+export const DEFAULT_WS_URL =
+  'wss://gamehubtg-orinao-icjnvsl-e-pkwnd.karpenkoov32.workers.dev/ws/durak';
+
 export function getConfiguredWsUrl(): string {
   const url = import.meta.env.VITE_WS_URL;
-  return typeof url === 'string' ? url.trim() : '';
+  const trimmed = typeof url === 'string' ? url.trim() : '';
+  return trimmed || DEFAULT_WS_URL;
 }
 
 export function isPvpServerConfigured(): boolean {
